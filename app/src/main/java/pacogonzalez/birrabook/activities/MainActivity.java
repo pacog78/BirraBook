@@ -1,16 +1,31 @@
 package pacogonzalez.birrabook.activities;
 
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import pacogonzalez.birrabook.R;
+import pacogonzalez.birrabook.db.SqliteManager;
+import pacogonzalez.birrabook.model.Birra;
 
 public class MainActivity extends AppCompatActivity {
+
+    private SqliteManager db;
+    private ArrayAdapter<Birra> adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,5 +37,58 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        db = SqliteManager.getBdManager(this);
+
+        ListView lvBirras = findViewById(R.id.lvBirras);
+        lvBirras.setEmptyView(findViewById(R.id.tvVacio));
+
+        adapter = new ArrayAdapter<Birra>(this,
+                android.R.layout.simple_list_item_2,
+                android.R.id.text1,
+                new ArrayList<>()) {
+            @NonNull
+            @Override
+            public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+                View view = super.getView(position, convertView, parent);
+                Birra birra = getItem(position);
+
+                TextView text1 = view.findViewById(android.R.id.text1);
+                TextView text2 = view.findViewById(android.R.id.text2);
+                text1.setText(birra.getNombre());
+                text2.setText(birra.getTipo() + " " + birra.getNacionalidad());
+
+                return view;
+            }
+
+        };
+
+        lvBirras.setAdapter(adapter);
+        insertarDatosDePrueba();
+    }
+
+    private void cargarBirras() {
+        List<Birra> birras = db.getAllBirras();
+        adapter.clear();
+        adapter.addAll(birras);
+        adapter.notifyDataSetChanged();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        cargarBirras();
+    }
+
+    private void insertarDatosDePrueba() {
+
+        //db.truncateBirras();
+
+        if (db.getAllBirras().isEmpty()) {
+            db.addBirra(new Birra(0, "Pilsner Urquell", "Lager", "Checa", "40", "4,4%", "Cerveza Checa"));
+            db.addBirra(new Birra(0, "Guinness", "Stout", "Irlandesa", "40", "4,2%", "Cerveza Irlandesa"));
+            db.addBirra(new Birra(0, "Budweiser", "American Lager", "Estadounidense", "12", "5%", "Cerveza Estadounidense"));
+            db.addBirra(new Birra(0, "Bitburger", "Pils", "Alemana", "17", "4,8%", "Cerveza Alemana"));
+        }
     }
 }

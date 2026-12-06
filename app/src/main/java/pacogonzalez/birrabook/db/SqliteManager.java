@@ -18,7 +18,6 @@ public class SqliteManager extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "birras.db";
     private static final int DATABASE_VERSION = 1;
     private static final String TABLE_BIRRAS = "birras";
-
     private static final String COLUMN_ID = "id";
     private static final String COLUMN_NOMBRE = "nombre";
     private static final String COLUMN_TIPO = "tipo";
@@ -29,13 +28,13 @@ public class SqliteManager extends SQLiteOpenHelper {
 
     private interface SQLQueries {
        String CREATE_BIRRAS_TABLE = "CREATE TABLE " + TABLE_BIRRAS + "("
-                + COLUMN_ID + "INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + COLUMN_NOMBRE + "TEXT,"
-                + COLUMN_TIPO + "TEXT,"
-                + COLUMN_NACIONALIDAD + "TEXT,"
-                + COLUMN_IBU + "TEXT,"
-                + COLUMN_ALCOHOL + "TEXT,"
-                + COLUMN_DESCRIPCION + "TEXT" + ")";
+                + COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + COLUMN_NOMBRE + " TEXT,"
+                + COLUMN_TIPO + " TEXT,"
+                + COLUMN_NACIONALIDAD + " TEXT,"
+                + COLUMN_IBU + " TEXT,"
+                + COLUMN_ALCOHOL + " TEXT,"
+                + COLUMN_DESCRIPCION + " TEXT" + ")";
         String SELECT_BIRRAS = "SELECT * FROM " + TABLE_BIRRAS;
 
     }
@@ -57,8 +56,8 @@ public class SqliteManager extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // db.execSQL("DROP TABLE IF EXISTS " + TABLE_BIRRAS);
-        // onCreate(db);
+        //db.execSQL("DROP TABLE IF EXISTS " + TABLE_BIRRAS);
+        //onCreate(db);
     }
 
     public void addBirra(Birra birra) {
@@ -123,5 +122,10 @@ public class SqliteManager extends SQLiteOpenHelper {
         db.delete(TABLE_BIRRAS, COLUMN_ID + " = ?",
                 new String[]{String.valueOf(id)});
         db.close();
+    }
+
+    public void truncateBirras() {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.execSQL("DELETE FROM " + TABLE_BIRRAS);
     }
 }

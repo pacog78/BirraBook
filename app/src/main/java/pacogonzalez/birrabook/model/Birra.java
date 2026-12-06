@@ -10,8 +10,7 @@ public class Birra {
     private String alcohol;
     private String descripcion;
 
-    public Birra(){ }
-
+    public Birra() { }
     public Birra (long id, String nombre, String tipo, String nacionalidad, String ibu, String alcohol, String descripcion) {
         this.id = id;
         this.nombre = nombre;
