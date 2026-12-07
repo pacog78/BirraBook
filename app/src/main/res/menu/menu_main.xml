@@ -4,9 +4,11 @@
     <item
         android:id = "@+id/action_acerca_de"
         android:title = "Acerca de"
+        android:icon = "@drawable/baseline_contact_support_24"
         app:showAsAction = "always" />
     <item
         android:id = "@+id/action_anadir"
-        android:title = "+"
+        android:title = "Añadir"
+        android:icon = "@drawable/baseline_add_24"
         app:showAsAction = "always" />
 </menu>
