@@ -1,0 +1,12 @@
+<menu xmlns:android = "http://schemas.android.com/apk/res/android"
+      xmlns:app = "http://schemas.android.com/apk/res-auto">
+    <!-- android:icon = "@drawable/ic_launcher_foreground" -->
+    <item
+        android:id = "@+id/action_acerca_de"
+        android:title = "Acerca de"
+        app:showAsAction = "always" />
+    <item
+        android:id = "@+id/action_anadir"
+        android:title = "+"
+        app:showAsAction = "always" />
+</menu>

@@ -1,6 +1,10 @@
 package pacogonzalez.birrabook.activities;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
@@ -90,5 +94,41 @@ public class MainActivity extends AppCompatActivity {
             db.addBirra(new Birra(0, "Budweiser", "American Lager", "Estadounidense", "12", "5%", "Cerveza Estadounidense"));
             db.addBirra(new Birra(0, "Bitburger", "Pils", "Alemana", "17", "4,8%", "Cerveza Alemana"));
         }
+    }
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+        return true;
+    }
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+           if (id == R.id.action_acerca_de) {
+               DialogoAcercaDe();
+               return true;
+           } else if (id == R.id.action_anadir) {
+               //Para abrir los settings
+               return true;
+           } else {
+               return super.onOptionsItemSelected(item);
+           }
+    }
+    public void DialogoAcercaDe() {
+        // 1\. Obtener el inflador de layouts de la actividad
+        LayoutInflater inflater = getLayoutInflater();
+
+        // 2\. Inflar la vista del XML personalizado (sin adjuntarla a un contenedor padre)
+        View customView = inflater.inflate(R.layout.dialogo_acerca_de, null);
+
+        // 3\. Crear el constructor del AlertDialog y asignar la vista personalizada
+        AlertDialog.Builder builder = new AlertDialog.Builder(this); builder.setView(customView);
+
+        // Inyecta el layout personalizado [1] // 4\. (Opcional) Configurar botones del diálogo
+        builder.setPositiveButton("Cerrar", (dialog, which) -> { dialog.dismiss(); });
+
+        // 5\. Crear y mostrar el cuadro de diálogo
+
+        AlertDialog dialog = builder.create(); dialog.show();
     }
 }
