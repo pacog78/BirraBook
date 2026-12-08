@@ -96,7 +96,8 @@ public class SqliteManager extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.query(TABLE_BIRRAS, new String[]{COLUMN_ID, COLUMN_NOMBRE, COLUMN_TIPO, COLUMN_NACIONALIDAD, COLUMN_IBU, COLUMN_ALCOHOL, COLUMN_DESCRIPCION},
                 COLUMN_ID + "=?", new String[]{String.valueOf(id)}, null, null, null, null);
-        if (cursor.moveToFirst()) {
+
+        if (cursor != null && cursor.moveToFirst()) {
             returnBirra = new Birra(cursor.getLong(0), cursor.getString(1), cursor.getString(2), cursor.getString(3), cursor.getString(4), cursor.getString(5), cursor.getString(6));
         }
         cursor.close();

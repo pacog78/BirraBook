@@ -1,6 +1,7 @@
 package pacogonzalez.birrabook.activities;
 
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -46,6 +47,15 @@ public class MainActivity extends AppCompatActivity {
 
         ListView lvBirras = findViewById(R.id.lvBirras);
         lvBirras.setEmptyView(findViewById(R.id.tvVacio));
+
+        lvBirras.setOnItemClickListener((parent, view, position, id) -> {
+            Birra birraSeleccionada = (Birra) parent.getItemAtPosition(position);
+
+            Intent intent = new Intent(MainActivity.this, DetalleBirraActivity.class);
+            intent.putExtra("BIRRA_ID", birraSeleccionada.getId());
+            startActivity(intent);
+        });
+
 
         adapter = new ArrayAdapter<Birra>(this,
                 android.R.layout.simple_list_item_2,
@@ -108,7 +118,9 @@ public class MainActivity extends AppCompatActivity {
                DialogoAcercaDe();
                return true;
            } else if (id == R.id.action_anadir) {
-               //Para abrir los settings
+               //Para abrir la pantalla de Añadir Birra
+               Intent intent = new Intent(this, AnadirBirraActivity.class);
+               startActivity(intent);
                return true;
            } else {
                return super.onOptionsItemSelected(item);
